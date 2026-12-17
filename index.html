@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6c945">
+  <meta name="description" content="Un piccolo fan site dedicato al mondo Pokémon: la sua storia, i videogiochi e le carte collezionabili.">
+  <title>Il mondo Pokémon — Un piccolo fan site</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b42;
+      --muted: #59657a;
+      --paper: #fffdf6;
+      --yellow: #f6c945;
+      --red: #e85a4f;
+      --blue: #4779c7;
+      --green: #64a77b;
+      --line: #e9e2d2;
+      --shadow: 0 16px 42px rgb(32 43 66 / 9%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      background: rgb(255 253 246 / 94%);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .98rem;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: linear-gradient(to bottom, var(--red) 0 46%, var(--ink) 46% 54%, #fff 54%);
+      font-size: .75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(.8rem, 3vw, 1.8rem);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(4.5rem, 10vw, 7rem);
+      background:
+        radial-gradient(ellipse at 82% 28%, rgb(255 255 255 / 54%) 0 2px, transparent 3px) 0 0 / 28px 28px,
+        linear-gradient(135deg, #ffe58b, #f6c945 58%, #f5b84b);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: max(-8rem, calc((100vw - 1200px) / 2));
+      bottom: -11rem;
+      width: clamp(250px, 42vw, 470px);
+      aspect-ratio: 1;
+      border: 20px solid rgb(255 255 255 / 22%);
+      border-radius: 50%;
+      background: linear-gradient(to bottom, rgb(232 90 79 / 25%) 0 47%, rgb(32 43 66 / 25%) 47% 53%, rgb(255 255 255 / 22%) 53%);
+      content: "";
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: .3rem .8rem;
+      border: 1px solid rgb(32 43 66 / 15%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 40%);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 1.1rem 0 1rem;
+      font-size: clamp(2.7rem, 8vw, 5.5rem);
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+
+    .hero p {
+      max-width: 540px;
+      margin-bottom: 1.8rem;
+      color: #38435a;
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .8rem 1.1rem;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgb(32 43 66 / 18%);
+    }
+
+    main {
+      padding: 4.5rem 0 5rem;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .intro h2 {
+      margin-bottom: .6rem;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      letter-spacing: -.04em;
+    }
+
+    .intro p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      padding: 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 6rem;
+    }
+
+    .card-icon {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin-bottom: 1.1rem;
+      place-items: center;
+      border-radius: 18px;
+      font-size: 1.8rem;
+    }
+
+    .history .card-icon {
+      background: #fff0c4;
+    }
+
+    .games .card-icon {
+      background: #e6efff;
+    }
+
+    .cards-section .card-icon {
+      background: #e7f4e9;
+    }
+
+    .card h2 {
+      margin-bottom: .65rem;
+      font-size: 1.45rem;
+      letter-spacing: -.03em;
+    }
+
+    .card p {
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+    }
+
+    .fact {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      margin-top: auto;
+      padding: .8rem .9rem;
+      border-radius: 12px;
+      background: #f8f6ef;
+      color: #424d61;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .fact span {
+      flex: 0 0 auto;
+    }
+
+    .closing {
+      margin-top: 3.2rem;
+      padding: clamp(1.5rem, 4vw, 2.3rem);
+      border-radius: 22px;
+      background: #eef4ff;
+      text-align: center;
+    }
+
+    .closing p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #46536b;
+    }
+
+    footer {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .wrap {
+        width: min(100% - 1.5rem, 1080px);
+      }
+
+      .nav {
+        min-height: 62px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .25rem .8rem;
+        padding: .55rem 0;
+      }
+
+      .brand {
+        font-size: .9rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 1.2rem;
+      }
+
+      .nav-links a {
+        font-size: .8rem;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigazione principale">
+      <a class="brand" href="#inizio">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        Il mondo Pokémon
+      </a>
+      <ul class="nav-links">
+        <li><a href="#storia">Storia</a></li>
+        <li><a href="#videogiochi">Videogiochi</a></li>
+        <li><a href="#carte">Carte</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="inizio" aria-labelledby="titolo">
+    <div class="hero-content wrap">
+      <span class="eyebrow">Un piccolo fan site</span>
+      <h1 id="titolo">Il mondo Pokémon</h1>
+      <p>Un viaggio tra ricordi, avventure e creature straordinarie. Tre porte per entrare in un mondo che continua a farci sognare.</p>
+      <a class="button" href="#scopri">Comincia il viaggio <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <main class="wrap" id="scopri">
+    <div class="intro">
+      <h2>Tre modi di vivere l’avventura</h2>
+      <p>Dai primi giochi alle sfide tra amici: Pokémon è una passione fatta di esplorazione, incontri e collezioni.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card history" id="storia">
+        <div class="card-icon" aria-hidden="true">📖</div>
+        <h2>La storia</h2>
+        <p>Pokémon nasce in Giappone dall’idea di Satoshi Tajiri: raccogliere e scambiare creature, proprio come faceva da bambino con gli insetti. Nel 1996 arrivano i primi videogiochi e comincia un’avventura destinata a girare il mondo.</p>
+        <div class="fact"><span aria-hidden="true">✨</span><span>Il motto che accompagna generazioni di fan: “Acchiappali tutti!”</span></div>
+      </article>
+
+      <article class="card games" id="videogiochi">
+        <div class="card-icon" aria-hidden="true">🎮</div>
+        <h2>I videogiochi</h2>
+        <p>Si parte per un viaggio, si esplorano nuove regioni e si incontrano Pokémon da allenare. Ogni avventura porta con sé nuovi amici, rivali e sfide da affrontare.</p>
+        <div class="fact"><span aria-hidden="true">🧭</span><span>La serie principale invita a esplorare, costruire la propria squadra e diventare Campione.</span></div>
+      </article>
+
+      <article class="card cards-section" id="carte">
+        <div class="card-icon" aria-hidden="true">🃏</div>
+        <h2>Le carte</h2>
+        <p>Il Gioco di Carte Collezionabili Pokémon trasforma i Pokémon preferiti in mazzi e strategie. Si collezionano carte, si scambiano con gli amici e ci si sfida usando mosse e abilità.</p>
+        <div class="fact"><span aria-hidden="true">⭐</span><span>Ogni carta ha la sua personalità: alcune sono amate per il gioco, altre per l’illustrazione.</span></div>
+      </article>
+    </div>
+
+    <aside class="closing">
+      <p><strong>La cosa più bella?</strong> Che ogni allenatore ha il suo Pokémon preferito e la sua storia da raccontare. Qual è il tuo?</p>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Fan site non ufficiale creato per passione. Pokémon è un marchio dei rispettivi proprietari.</p>
+    </div>
+  </footer>
+</body>
+</html>
